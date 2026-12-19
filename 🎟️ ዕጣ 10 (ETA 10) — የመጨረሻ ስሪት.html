@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎟️ ዕጣ 10 (ETA 10) — ሳምንታዊ የ10 ብር የህዝብ ዕጣ!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans Ethiopic"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            royal: {
+              800: '#172554',
+              900: '#0f172a',
+              950: '#020617',
+            },
+            gold: {
+              300: '#fde047',
+              400: '#facc15',
+              500: '#eab308',
+              600: '#ca8a04',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Noto Sans Ethiopic', 'Inter', system-ui, sans-serif;
+      background: radial-gradient(circle at top center, #1e3a8a 0%, #0f172a 45%, #020617 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #fef08a 0%, #eab308 50%, #ca8a04 100%);
+    }
+    .gold-text {
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 50%, #eab308 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(250, 204, 21, 0.22);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade {
+      animation: fadeIn 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-sm w-[92%] px-4 py-3 rounded-2xl shadow-2xl text-sm font-semibold text-slate-950 gold-gradient flex items-center gap-2 transition-all">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg" class="flex-1"></span>
+  </div>
+
+  <!-- Custom Confirm Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-gold-500/40 rounded-3xl max-w-sm w-full p-6 shadow-2xl animate-fade">
+      <h3 id="confirm-title" class="text-lg font-bold text-gold-400 mb-2">ማረጋገጫ</h3>
+      <p id="confirm-desc" class="text-sm text-slate-300 mb-6"></p>
+      <div class="flex gap-3 justify-end">
+        <button id="confirm-cancel" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700">ተው</button>
+        <button id="confirm-ok" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold bg-red-600 text-white hover:bg-red-700">አረጋግጥ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-md border-b border-gold-500/25">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center text-slate-950 font-extrabold text-xl shadow-lg shrink-0">
+          🎟️
+        </div>
+        <div class="min-w-0">
+          <div class="font-extrabold text-base sm:text-lg text-white leading-tight truncate">ዕጣ 10 (ETA 10)</div>
+          <div class="text-[11px] text-gold-300 truncate">ሳምንታዊ የ10 ብር የህዝብ ዕጣ</div>
+        </div>
+      </div>
+      <button id="btn-open-admin" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-gold-500/40 text-gold-300 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition shrink-0">
+        <span>🔐</span><span>አስተዳዳሪ</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 pt-6 space-y-8">
+
+    <!-- 1. Hero Section -->
+    <section class="text-center space-y-4">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold-500/15 border border-gold-400/40 text-gold-300 text-xs font-bold">
+        <span>✨</span> ታላቅ ሳምንታዊ ሽልማት — በ10 ብር ብቻ!
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-snug">
+        <span class="gold-text">🎟️ ዕጣ 10 (ETA 10)</span>
+      </h1>
+      <p class="text-slate-200 text-sm sm:text-base max-w-xl mx-auto font-medium">
+        ሳምንታዊ የ10 ብር የህዝብ ዕጣ! በ10 ብር ብቻ የሳምንቱን ዕጣ ይቁረጡ!
+      </p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left max-w-2xl mx-auto pt-2">
+        <div class="glass-card rounded-2xl p-3 text-xs sm:text-sm font-medium text-slate-100 flex items-center gap-2">
+          <span>✅</span><span>በቴሌብር ወይም በንግድ ባንክ ይክፈሉ</span>
+        </div>
+        <div class="glass-card rounded-2xl p-3 text-xs sm:text-sm font-medium text-slate-100 flex items-center gap-2">
+          <span>✅</span><span>ቲኬትዎን እና ቁጥርዎን ወዲያውኑ በስልክዎ ያውርዱ</span>
+        </div>
+        <div class="glass-card rounded-2xl p-3 text-xs sm:text-sm font-medium text-slate-100 flex items-center gap-2">
+          <span>✅</span><span>ዕጣው ዘወትር <span id="hero-draw-label">ቅዳሜ ምሽት 2:00</span> ይወጣል!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Auto-repeating Weekly Countdown Timer -->
+    <section class="glass-card rounded-3xl p-5 sm:p-6 text-center shadow-2xl">
+      <div class="text-xs sm:text-sm font-bold text-gold-300 mb-3 flex items-center justify-center gap-2">
+        <span>⏳</span> እስከሚቀጥለው <span id="cd-target-label">ቅዳሜ ምሽት 2:00 (20:00)</span> ዕጣ መውጫ የቀረው ጊዜ
+      </div>
+      <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+        <div class="bg-slate-950/85 border border-gold-500/30 rounded-2xl py-3 px-2">
+          <div id="cd-days" class="text-2xl sm:text-3xl font-extrabold gold-text">00</div>
+          <div class="text-[11px] sm:text-xs text-slate-300 mt-1 font-semibold">ቀን</div>
+        </div>
+        <div class="bg-slate-950/85 border border-gold-500/30 rounded-2xl py-3 px-2">
+          <div id="cd-hours" class="text-2xl sm:text-3xl font-extrabold gold-text">00</div>
+          <div class="text-[11px] sm:text-xs text-slate-300 mt-1 font-semibold">ሰዓት</div>
+        </div>
+        <div class="bg-slate-950/85 border border-gold-500/30 rounded-2xl py-3 px-2">
+          <div id="cd-minutes" class="text-2xl sm:text-3xl font-extrabold gold-text">00</div>
+          <div class="text-[11px] sm:text-xs text-slate-300 mt-1 font-semibold">ደቂቃ</div>
+        </div>
+        <div class="bg-slate-950/85 border border-gold-500/30 rounded-2xl py-3 px-2">
+          <div id="cd-seconds" class="text-2xl sm:text-3xl font-extrabold gold-text">00</div>
+          <div class="text-[11px] sm:text-xs text-slate-300 mt-1 font-semibold">ሰከንድ</div>
+        </div>
+      </div>
+      <div id="cd-next-date" class="text-[11px] text-slate-400 mt-3"></div>
+    </section>
+
+    <!-- 3. Prize Cards -->
+    <section class="space-y-3">
+      <h2 class="text-lg sm:text-xl font-extrabold text-center text-white flex items-center justify-center gap-2">
+        <span>🏆</span> የሳምንቱ ታላላቅ ሽልማቶች
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-3xl p-5 bg-gradient-to-br from-yellow-500/25 via-slate-900 to-slate-950 border-2 border-yellow-400 shadow-xl text-center">
+          <div class="text-4xl mb-2">🥇</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-yellow-300">1ኛ ዕጣ (አንደኛ)</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-yellow-400 mt-1">400,000 ብር</div>
+        </div>
+        <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-300/20 via-slate-900 to-slate-950 border-2 border-slate-300/70 shadow-xl text-center">
+          <div class="text-4xl mb-2">🥈</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-200">2ኛ ዕጣ (ሁለተኛ)</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-slate-100 mt-1">200,000 ብር</div>
+        </div>
+        <div class="rounded-3xl p-5 bg-gradient-to-br from-amber-700/30 via-slate-900 to-slate-950 border-2 border-amber-500/80 shadow-xl text-center">
+          <div class="text-4xl mb-2">🥉</div>
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-300">3ኛ ዕጣ (ሦስተኛ)</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1">100,000 ብር</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Winners Showcase Section -->
+    <section id="winners-section" class="hidden glass-card rounded-3xl p-5 sm:p-6 border-2 border-gold-400/60 shadow-2xl space-y-4 animate-fade">
+      <div class="text-center">
+        <h2 class="text-xl font-extrabold gold-text">🎉 የሳምንቱ አሸናፊዎች ይፋ ሆነዋል!</h2>
+        <p id="winners-draw-date" class="text-xs text-slate-300 mt-1"></p>
+      </div>
+      <div id="winners-list" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+    </section>
+
+    <!-- 5. Payment Options & Ticket Purchase Form -->
+    <section id="buy-section" class="glass-card rounded-3xl p-5 sm:p-7 shadow-2xl space-y-5">
+      <div class="flex items-center justify-between border-b border-slate-700/80 pb-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-gold-300 flex items-center gap-2">
+            <span>👇</span> አሁኑኑ ቲኬትዎን ይቁረጡ
+          </h2>
+          <p class="text-xs text-slate-300 mt-0.5">1 ቲኬት = 10 ብር • ክፍያ ፈጽመው ቲኬትዎን ወዲያውኑ ያውርዱ</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold shrink-0">ክፍት ነው</span>
+      </div>
+
+      <!-- Payment Account Boxes with One-Tap Copy -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="bg-slate-950/80 border border-slate-700 rounded-2xl p-3.5 flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-emerald-400 mb-1">📱 ቴሌብር (Telebirr)</div>
+            <div class="text-slate-200">ቁጥር: <span class="font-mono font-bold text-white" id="acc-telebirr">0985075114</span></div>
+            <div class="text-slate-400 text-[11px] mt-0.5 truncate">ስም: <span id="acc-telebirr-name">ዕጣ 10 (ETA 10)</span></div>
+          </div>
+          <button type="button" id="btn-copy-telebirr" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold text-gold-300 shrink-0 transition">📋 ኮፒ አድርግ</button>
+        </div>
+        <div class="bg-slate-950/80 border border-slate-700 rounded-2xl p-3.5 flex items-start justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-purple-300 mb-1">🏦 ንግድ ባንክ (CBE)</div>
+            <div class="text-slate-200">ሂሳብ: <span class="font-mono font-bold text-white" id="acc-cbe">1000123456789</span></div>
+            <div class="text-slate-400 text-[11px] mt-0.5 truncate">ስም: <span id="acc-cbe-name">ዕጣ 10 (ETA 10)</span></div>
+          </div>
+          <button type="button" id="btn-copy-cbe" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold text-gold-300 shrink-0 transition">📋 ኮፒ አድርግ</button>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form id="ticket-form" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="f-name" class="block text-xs font-semibold text-slate-200 mb-1.5">ሙሉ ስም *</label>
+            <input id="f-name" type="text" required placeholder="ለምሳሌ፡ አበበ ከበደ" class="w-full rounded-2xl bg-slate-950/85 border border-slate-600 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-400" />
+          </div>
+          <div>
+            <label for="f-phone" class="block text-xs font-semibold text-slate-200 mb-1.5">ስልክ ቁጥር *</label>
+            <input id="f-phone" type="tel" required placeholder="ለምሳሌ፡ 0911223344" class="w-full rounded-2xl bg-slate-950/85 border border-slate-600 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-400" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="f-method" class="block text-xs font-semibold text-slate-200 mb-1.5">የክፍያ አማራጭ *</label>
+            <select id="f-method" class="w-full rounded-2xl bg-slate-950/85 border border-slate-600 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-400">
+              <option value="ቴሌብር (Telebirr)">ቴሌብር (Telebirr)</option>
+              <option value="ንግድ ባንክ (CBE)">ንግድ ባንክ (CBE)</option>
+            </select>
+          </div>
+          <div>
+            <label for="f-count" class="block text-xs font-semibold text-slate-200 mb-1.5">የቲኬት ብዛት (እያንዳንዱ 10 ብር) *</label>
+            <input id="f-count" type="number" min="1" max="500" value="1" required class="w-full rounded-2xl bg-slate-950/85 border border-slate-600 px-4 py-3 text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-400" />
+          </div>
+        </div>
+
+        <div>
+          <label for="f-ref" class="block text-xs font-semibold text-slate-200 mb-1.5">የክፍያ ማጣቀሻ ቁጥር (SMS / Ref ID) *</label>
+          <input id="f-ref" type="text" required placeholder="ለምሳሌ፡ BL92837465 ወይም FT24001..." class="w-full rounded-2xl bg-slate-950/85 border border-slate-600 px-4 py-3 text-sm uppercase tracking-wide text-white focus:outline-none focus:ring-2 focus:ring-gold-400" />
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/90 border border-gold-500/40 px-4 py-3 flex items-center justify-between">
+          <span class="text-xs sm:text-sm font-semibold text-slate-300">ጠቅላላ የሚከፈል መጠን:</span>
+          <span id="total-price" class="text-lg sm:text-xl font-extrabold gold-text">10 ብር</span>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 px-5 rounded-2xl gold-gradient text-slate-950 font-extrabold text-sm sm:text-base shadow-lg shadow-yellow-500/20 hover:brightness-105 active:scale-[0.99] transition flex items-center justify-center gap-2">
+          <span>🎟️</span><span>ቲኬት ቁረጥ እና አሳይ</span>
+        </button>
+      </form>
+
+      <!-- Generated Digital Ticket Result -->
+      <div id="ticket-result" class="hidden pt-2 space-y-4 animate-fade">
+        <div class="rounded-3xl p-5 bg-gradient-to-br from-blue-950 via-slate-900 to-slate-950 border-2 border-gold-400 shadow-2xl">
+          <div class="flex items-center justify-between border-b border-dashed border-gold-400/50 pb-3 mb-3">
+            <div>
+              <div class="text-xs text-gold-300 font-bold">ኦፊሴላዊ ዲጂታል ቲኬት</div>
+              <div class="text-lg font-extrabold text-white">🎟️ ዕጣ 10 (ETA 10)</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] text-slate-400">የቲኬት ቁጥር</div>
+              <div id="t-number" class="font-mono font-extrabold text-gold-400 text-base sm:text-lg">ETA10-000000</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div>
+              <div class="text-slate-400 text-[11px]">ሙሉ ስም</div>
+              <div id="t-name" class="font-bold text-white"></div>
+            </div>
+            <div>
+              <div class="text-slate-400 text-[11px]">ስልክ ቁጥር</div>
+              <div id="t-phone" class="font-bold text-white"></div>
+            </div>
+            <div>
+              <div class="text-slate-400 text-[11px]">የቲኬት ብዛት / ክፍያ</div>
+              <div id="t-amount" class="font-bold text-gold-300"></div>
+            </div>
+            <div>
+              <div class="text-slate-400 text-[11px]">የክፍያ ማጣቀሻ</div>
+              <div id="t-ref" class="font-mono font-bold text-slate-200 truncate"></div>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-dashed border-slate-700 text-[11px] text-center text-slate-300">
+            1ኛ: 400,000 ብር | 2ኛ: 200,000 ብር | 3ኛ: 100,000 ብር
+          </div>
+        </div>
+
+        <button type="button" id="btn-download-png" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-lg">
+          <span>📥</span><span>ቲኬቱን አውርድ (Download PNG)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 6. Share Section -->
+    <section class="glass-card rounded-3xl p-5 sm:p-6 text-center space-y-4">
+      <h2 class="text-base sm:text-lg font-extrabold text-white">📣 ለወዳጅ ዘመድዎ ያጋሩ</h2>
+      <p class="text-xs sm:text-sm text-slate-300">1ኛ 400,000 ብር፣ 2ኛ 200,000 ብር፣ 3ኛ 100,000 ብር — እድልዎን ይሞክሩ!</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button id="share-telegram" type="button" class="px-5 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+          <span>✈️</span><span>Telegram</span>
+        </button>
+        <button id="share-whatsapp" type="button" class="px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+          <span>💬</span><span>WhatsApp</span>
+        </button>
+        <button id="share-copy" type="button" class="px-5 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-gold-500/40 text-gold-300 font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+          <span>📋</span><span>ሊንኩን ኮፒ አድርግ</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="max-w-3xl mx-auto px-4 pt-8 text-center text-[11px] text-slate-400">
+    © ዕጣ 10 (ETA 10) — ሳምንታዊ የ10 ብር የህዝብ ዕጣ • ሁሉም መረጃ በስልክዎ/ብራውዘርዎ ላይ በደህንነት ይቀመጣል
+  </footer>
+
+  <!-- ================= ADMIN MODAL (PIN-PROTECTED) ================= -->
+  <div id="admin-modal" class="fixed inset-0 z-40 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-gold-500/40 rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-5 sm:p-6 shadow-2xl animate-fade">
+      <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-4">
+        <h2 class="text-lg font-extrabold gold-text flex items-center gap-2"><span>🔐</span> የአስተዳዳሪ ዳሽቦርድ</h2>
+        <button id="btn-close-admin" type="button" class="px-3 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-bold">ዝጋ ✕</button>
+      </div>
+
+      <!-- PIN Login View -->
+      <div id="admin-login-view" class="space-y-4 py-4 max-w-xs mx-auto text-center">
+        <p class="text-sm text-slate-300">ለመግባት የአስተዳዳሪ ፒን (PIN) ያስገቡ</p>
+        <input id="admin-pin-input" type="password" inputmode="numeric" placeholder="******" class="w-full text-center tracking-widest text-xl rounded-2xl bg-slate-950 border border-slate-600 px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-gold-400" />
+        <button id="btn-admin-login" type="button" class="w-full py-3 rounded-2xl gold-gradient text-slate-950 font-extrabold text-sm">ግባ</button>
+      </div>
+
+      <!-- Admin Dashboard View -->
+      <div id="admin-dashboard-view" class="hidden space-y-5">
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="bg-slate-950 border border-slate-700 rounded-2xl p-3">
+            <div class="text-[11px] text-slate-400">ተሳታፊዎች</div>
+            <div id="adm-participants" class="text-xl font-extrabold text-white mt-0.5">0</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-700 rounded-2xl p-3">
+            <div class="text-[11px] text-slate-400">የተሸጡ ቲኬቶች</div>
+            <div id="adm-tickets" class="text-xl font-extrabold text-gold-400 mt-0.5">0</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-700 rounded-2xl p-3">
+            <div class="text-[11px] text-slate-400">ጠቅላላ ገቢ</div>
+            <div id="adm-revenue" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-0.5">0 ብር</div>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-wrap gap-2.5">
+          <button id="btn-draw-winners" type="button" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-2xl gold-gradient text-slate-950 font-extrabold text-xs sm:text-sm">🎲 ዕጣ አውጣ (3 አሸናፊ)</button>
+          <button id="btn-export-csv" type="button" class="py-2.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm">📄 CSV አውርድ</button>
+          <button id="btn-reset-week" type="button" class="py-2.5 px-4 rounded-2xl bg-red-600/90 hover:bg-red-700 text-white font-bold text-xs sm:text-sm">🗑️ ሳምንቱን ዳግም ጀምር</button>
+        </div>
+
+        <!-- Search & Participants List -->
+        <div class="space-y-2">
+          <input id="adm-search" type="text" placeholder="በስም፣ ስልክ፣ ቲኬት ቁጥር ወይም Ref ይፈልጉ..." class="w-full rounded-2xl bg-slate-950 border border-slate-700 px-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-400" />
+          <div id="adm-entries-list" class="max-h-56 overflow-y-auto space-y-2 pr-1"></div>
+        </div>
+
+        <!-- Schedule Settings -->
+        <div class="bg-slate-950/90 border border-blue-500/30 rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-bold text-blue-300 flex items-center gap-1.5"><span>⏰</span> የዕጣ ቀን እና ሰዓት ማስተካከያ</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="set-draw-day" class="block text-[11px] text-slate-400 mb-1">የዕጣ ቀን</label>
+              <select id="set-draw-day" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-400">
+                <option value="0">እሁድ</option>
+                <option value="1">ሰኞ</option>
+                <option value="2">ማክሰኞ</option>
+                <option value="3">ረቡዕ</option>
+                <option value="4">ሐሙስ</option>
+                <option value="5">ዓርብ</option>
+                <option value="6">ቅዳሜ</option>
+              </select>
+            </div>
+            <div>
+              <label for="set-draw-time" class="block text-[11px] text-slate-400 mb-1">የዕጣ ሰዓት (24 ሰዓት — 20:00 = ምሽት 2:00)</label>
+              <input id="set-draw-time" type="time" value="20:00" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-blue-400" />
+            </div>
+          </div>
+          <button id="btn-save-schedule" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm transition">የዕጣ ሰዓት አስቀምጥ</button>
+        </div>
+
+        <!-- Payment Settings -->
+        <div class="bg-slate-950/90 border border-emerald-500/30 rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-bold text-emerald-400 flex items-center gap-1.5"><span>💳</span> የክፍያ አካውንት ማስተካከያ</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="set-telebirr-num" class="block text-[11px] text-slate-400 mb-1">የቴሌብር ስልክ ቁጥር</label>
+              <input id="set-telebirr-num" type="tel" placeholder="0985075114" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+            </div>
+            <div>
+              <label for="set-telebirr-name" class="block text-[11px] text-slate-400 mb-1">የቴሌብር አካውንት ስም</label>
+              <input id="set-telebirr-name" type="text" placeholder="ዕጣ 10 (ETA 10)" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+            </div>
+            <div>
+              <label for="set-cbe-num" class="block text-[11px] text-slate-400 mb-1">የንግድ ባንክ (CBE) ሂሳብ ቁጥር</label>
+              <input id="set-cbe-num" type="text" placeholder="1000123456789" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+            </div>
+            <div>
+              <label for="set-cbe-name" class="block text-[11px] text-slate-400 mb-1">የንግድ ባንክ (CBE) አካውንት ስም</label>
+              <input id="set-cbe-name" type="text" placeholder="ዕጣ 10 (ETA 10)" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+            </div>
+          </div>
+          <button id="btn-save-payment" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition">የክፍያ አካውንት አስቀምጥ</button>
+        </div>
+
+        <!-- Change PIN -->
+        <div class="bg-slate-950/90 border border-gold-500/30 rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-bold text-gold-300 flex items-center gap-1.5"><span>🔑</span> የፒን ቁጥር መቀየሪያ</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input id="pin-current" type="password" inputmode="numeric" placeholder="የአሁኑ ፒን" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-400" />
+            <input id="pin-new" type="password" inputmode="numeric" placeholder="አዲስ ፒን" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-400" />
+            <input id="pin-confirm" type="password" inputmode="numeric" placeholder="አዲሱን ፒን ድገም" class="rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-gold-400" />
+          </div>
+          <button id="btn-change-pin" type="button" class="px-4 py-2 rounded-xl bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-bold text-xs sm:text-sm transition">ፒን ቀይር</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Canvas for PNG Ticket Generation -->
+  <canvas id="ticket-canvas" width="900" height="520" class="hidden"></canvas>
+
+  <script>
+    (function () {
+      const ENTRIES_KEY = 'eta10_entries_v2';
+      const WINNERS_KEY = 'eta10_winners_v2';
+      const PIN_KEY = 'eta10_admin_pin_v2';
+      const PAYMENT_KEY = 'eta10_payment_settings_v2';
+      const SCHEDULE_KEY = 'eta10_schedule_v2';
+
+      const DEFAULT_PIN = '454509';
+      const DEFAULT_PAYMENT = {
+        telebirrNum: '0985075114',
+        telebirrName: 'ዕጣ 10 (ETA 10)',
+        cbeNum: '1000123456789',
+        cbeName: 'ዕጣ 10 (ETA 10)'
+      };
+      const DEFAULT_SCHEDULE = { day: 6, hour: 20, minute: 0 }; // Saturday 20:00 (2:00 ምሽት)
+      const DAY_NAMES = ['እሁድ', 'ሰኞ', 'ማክሰኞ', 'ረቡዕ', 'ሐሙስ', 'ዓርብ', 'ቅዳሜ'];
+      const TICKET_PRICE = 10;
+
+      let latestTicket = null;
+      let confirmAction = null;
+
+      // Toast helper
+      let toastTimer = null;
+      function showToast(msg, icon = '✅') {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-icon').textContent = icon;
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+      }
+
+      // Custom confirm helper
+      const confirmModal = document.getElementById('confirm-modal');
+      function openConfirm(title, desc, onOk) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-desc').textContent = desc;
+        confirmAction = onOk;
+        confirmModal.classList.remove('hidden');
+      }
+      document.getElementById('confirm-cancel').addEventListener('click', () => {
+        confirmModal.classList.add('hidden');
+        confirmAction = null;
+      });
+      document.getElementById('confirm-ok').addEventListener('click', () => {
+        confirmModal.classList.add('hidden');
+        if (typeof confirmAction === 'function') confirmAction();
+        confirmAction = null;
+      });
+
+      // Clipboard helper
+      function copyToClipboard(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg || 'ተቀድቷል!', '📋');
+        } catch (e) {
+          showToast('መቅዳት አልተቻለም', '⚠️');
+        }
+        document.body.removeChild(ta);
+      }
+
+      // Storage helpers
+      function getPin() { return localStorage.getItem(PIN_KEY) || DEFAULT_PIN; }
+      function getEntries() {
+        try { return JSON.parse(localStorage.getItem(ENTRIES_KEY) || '[]'); }
+        catch (e) { return []; }
+      }
+      function saveEntries(list) { localStorage.setItem(ENTRIES_KEY, JSON.stringify(list)); }
+      function getWinners() {
+        try { return JSON.parse(localStorage.getItem(WINNERS_KEY) || 'null'); }
+        catch (e) { return null; }
+      }
+      function saveWinners(obj) {
+        if (!obj) localStorage.removeItem(WINNERS_KEY);
+        else localStorage.setItem(WINNERS_KEY, JSON.stringify(obj));
+      }
+      function getPaymentSettings() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(PAYMENT_KEY) || 'null');
+          return saved ? { ...DEFAULT_PAYMENT, ...saved } : { ...DEFAULT_PAYMENT };
+        } catch (e) { return { ...DEFAULT_PAYMENT }; }
+      }
+      function savePaymentSettings(s) { localStorage.setItem(PAYMENT_KEY, JSON.stringify(s)); }
+      function getSchedule() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(SCHEDULE_KEY) || 'null');
+          return saved ? { ...DEFAULT_SCHEDULE, ...saved } : { ...DEFAULT_SCHEDULE };
+        } catch (e) { return { ...DEFAULT_SCHEDULE }; }
+      }
+      function saveSchedule(s) { localStorage.setItem(SCHEDULE_KEY, JSON.stringify(s)); }
+
+      function renderPaymentDetails() {
+        const s = getPaymentSettings();
+        document.getElementById('acc-telebirr').textContent = s.telebirrNum;
+        document.getElementById('acc-telebirr-name').textContent = s.telebirrName;
+        document.getElementById('acc-cbe').textContent = s.cbeNum;
+        document.getElementById('acc-cbe-name').textContent = s.cbeName;
+      }
+      renderPaymentDetails();
+
+      document.getElementById('btn-copy-telebirr').addEventListener('click', () => {
+        copyToClipboard(getPaymentSettings().telebirrNum, 'የቴሌብር ቁጥር ተቀድቷል!');
+      });
+      document.getElementById('btn-copy-cbe').addEventListener('click', () => {
+        copyToClipboard(getPaymentSettings().cbeNum, 'የንግድ ባንክ ሂሳብ ቁጥር ተቀድቷል!');
+      });
+
+      // Format Ethiopian-friendly label
+      function formatDrawLabel(sched) {
+        const dayName = DAY_NAMES[sched.day] || 'ቅዳሜ';
+        const hh = String(sched.hour).padStart(2, '0');
+        const mm = String(sched.minute).padStart(2, '0');
+        const ethHour = ((sched.hour + 6) % 12) || 12;
+        const period = sched.hour >= 18 || sched.hour < 6 ? 'ምሽት' : 'ቀን';
+        return `${dayName} ${period} ${ethHour}:${mm} (${hh}:${mm})`;
+      }
+
+      // Auto-repeating Weekly Countdown Timer
+      function updateCountdown() {
+        const sched = getSchedule();
+        const now = new Date();
+        const target = new Date(now);
+        const dayDiff = (sched.day - now.getDay() + 7) % 7;
+        target.setDate(now.getDate() + dayDiff);
+        target.setHours(sched.hour, sched.minute, 0, 0);
+        if (target <= now) {
+          target.setDate(target.getDate() + 7);
+        }
+
+        const label = formatDrawLabel(sched);
+        document.getElementById('cd-target-label').textContent = label;
+        document.getElementById('hero-draw-label').textContent = label;
+        document.getElementById('cd-next-date').textContent =
+          'ቀጣዩ ዕጣ: ' + target.toLocaleDateString('en-GB', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+
+        const diff = target - now;
+        const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const m = Math.floor((diff / (1000 * 60)) % 60);
+        const s = Math.floor((diff / 1000) % 60);
+
+        document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+        document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+        document.getElementById('cd-minutes').textContent = String(m).padStart(2, '0');
+        document.getElementById('cd-seconds').textContent = String(s).padStart(2, '0');
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Ticket Form
+      const fCount = document.getElementById('f-count');
+      const totalPriceEl = document.getElementById('total-price');
+      function updateTotalPrice() {
+        const count = Math.max(1, parseInt(fCount.value, 10) || 1);
+        totalPriceEl.textContent = (count * TICKET_PRICE).toLocaleString('en-US') + ' ብር';
+      }
+      fCount.addEventListener('input', updateTotalPrice);
+
+      function generateTicketNumber() {
+        const rand = Math.floor(100000 + Math.random() * 900000);
+        return `ETA10-${rand}`;
+      }
+
+      document.getElementById('ticket-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('f-name').value.trim();
+        const phone = document.getElementById('f-phone').value.trim();
+        const method = document.getElementById('f-method').value;
+        const count = Math.max(1, parseInt(fCount.value, 10) || 1);
+        const ref = document.getElementById('f-ref').value.trim().toUpperCase();
+        if (!name || !phone || !ref) {
+          showToast('እባክዎ ሁሉንም አስፈላጊ መረጃዎች ይሙሉ', '⚠️');
+          return;
+        }
+        const entry = {
+          id: 't_' + Date.now(),
+          ticketNumber: generateTicketNumber(),
+          name,
+          phone,
+          method,
+          count,
+          amount: count * TICKET_PRICE,
+          ref,
+          createdAt: new Date().toISOString()
+        };
+        const entries = getEntries();
+        entries.unshift(entry);
+        saveEntries(entries);
+        latestTicket = entry;
+
+        document.getElementById('t-number').textContent = entry.ticketNumber;
+        document.getElementById('t-name').textContent = entry.name;
+        document.getElementById('t-phone').textContent = entry.phone;
+        document.getElementById('t-amount').textContent = `${entry.count} ቲኬት (${entry.amount} ብር)`;
+        document.getElementById('t-ref').textContent = entry.ref;
+        const resBox = document.getElementById('ticket-result');
+        resBox.classList.remove('hidden');
+        resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        showToast('ቲኬትዎ በተሳካ ሁኔታ ተቆርጧል!', '🎉');
+        e.target.reset();
+        fCount.value = 1;
+        updateTotalPrice();
+      });
+
+      // Download Ticket PNG
+      document.getElementById('btn-download-png').addEventListener('click', () => {
+        if (!latestTicket) return;
+        const canvas = document.getElementById('ticket-canvas');
+        const ctx = canvas.getContext('2d');
+
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, '#0f172a');
+        grad.addColorStop(0.5, '#172554');
+        grad.addColorStop(1, '#020617');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+
+        ctx.fillStyle = '#fde047';
+        ctx.font = 'bold 38px "Noto Sans Ethiopic", Inter, sans-serif';
+        ctx.fillText('🎟️ ዕጣ 10 (ETA 10)', 60, 95);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '22px "Noto Sans Ethiopic", Inter, sans-serif';
+        ctx.fillText('ሳምንታዊ የ10 ብር የህዝብ ዕጣ — ኦፊሴላዊ ቲኬት', 60, 135);
+
+        ctx.strokeStyle = 'rgba(250,204,21,0.5)';
+        ctx.setLineDash([10, 8]);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(60, 165);
+        ctx.lineTo(canvas.width - 60, 165);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '20px "Noto Sans Ethiopic", Inter, sans-serif';
+        ctx.fillText('የቲኬት ቁጥር:', 60, 225);
+        ctx.fillStyle = '#facc15';
+        ctx.font = 'bold 34px monospace';
+        ctx.fillText(latestTicket.ticketNumber, 260, 225);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '20px "Noto Sans Ethiopic", Inter, sans-serif';
+        ctx.fillText('ሙሉ ስም:', 60, 285);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 26px "Noto Sans Ethiopic", Inter, sans-serif';
+        ctx.fillText(latestTicket.name, 260, 285);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '20px "Noto Sans Ethiopic", Inter, sans-serif';
+        ctx.fillText('ስልክ ቁጥር:', 60, 335);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 24px monospace';
+        ctx.fillText(latestTicket.phone, 260, 335);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '20px "Noto Sans Ethiopic", Inter, sans-serif';
+        ctx.fillText('ብዛትና ክፍያ:', 60, 385);
+        ctx.fillStyle = '#4ade80';
+        ctx.font = 'bold 24px "Noto Sans Ethiopic", Inter, sans-serif';
+        ctx.fillText(`${latestTicket.count} ቲኬት (${latestTicket.amount} ብር) - ${latestTicket.method}`, 260, 385);
+
+        ctx.fillStyle = '#cbd5e1';
+        ctx.font = '19px "Noto Sans Ethiopic", Inter, sans-serif';
+        ctx.fillText('1ኛ 400,000 ብር  |  2ኛ 200,000 ብር  |  3ኛ 100,000 ብር', 60, 460);
+
+        const link = document.createElement('a');
+        link.download = `${latestTicket.ticketNumber}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('ቲኬቱ እንደ ምስል (PNG) ወርዷል!', '📥');
+      });
+
+      // Sharing
+      function getShareText() {
+        return `🎟️ ዕጣ 10 (ETA 10) — ሳምንታዊ የ10 ብር የህዝብ ዕጣ!\n` +
+               `🥇 1ኛ ዕጣ: 400,000 ብር\n🥈 2ኛ ዕጣ: 200,000 ብር\n🥉 3ኛ ዕጣ: 100,000 ብር\n` +
+               `👇 አሁኑኑ ይቁረጡ:\n${window.location.href}`;
+      }
+      document.getElementById('share-telegram').addEventListener('click', () => {
+        window.open(`https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(getShareText())}`, '_blank');
+      });
+      document.getElementById('share-whatsapp').addEventListener('click', () => {
+        window.open(`https://wa.me/?text=${encodeURIComponent(getShareText())}`, '_blank');
+      });
+      document.getElementById('share-copy').addEventListener('click', () => {
+        copyToClipboard(window.location.href, 'ሊንኩ ተቀድቷል!');
+      });
+
+      // Winners Showcase
+      function renderWinners() {
+        const data = getWinners();
+        const section = document.getElementById('winners-section');
+        if (!data || !data.list || data.list.length === 0) {
+          section.classList.add('hidden');
+          return;
+        }
+        section.classList.remove('hidden');
+        document.getElementById('winners-draw-date').textContent = `የተወጣበት ቀን: ${new Date(data.drawnAt).toLocaleString('en-GB')}`;
+        const medals = ['🥇 1ኛ (400,000 ብር)', '🥈 2ኛ (200,000 ብር)', '🥉 3ኛ (100,000 ብር)'];
+        document.getElementById('winners-list').innerHTML = data.list.map((w, i) => `
+          <div class="bg-slate-950/85 border border-gold-400/50 rounded-2xl p-4 text-center">
+            <div class="text-xs font-bold text-gold-300 mb-1">${medals[i] || ''}</div>
+            <div class="text-base font-extrabold text-white">${w.name}</div>
+            <div class="text-xs font-mono text-emerald-400 mt-1">${w.ticketNumber}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${w.phone}</div>
+          </div>
+        `).join('');
+      }
+      renderWinners();
+
+      // Admin Modal & Dashboard
+      const adminModal = document.getElementById('admin-modal');
+      const loginView = document.getElementById('admin-login-view');
+      const dashView = document.getElementById('admin-dashboard-view');
+
+      document.getElementById('btn-open-admin').addEventListener('click', () => {
+        adminModal.classList.remove('hidden');
+        document.getElementById('admin-pin-input').value = '';
+        loginView.classList.remove('hidden');
+        dashView.classList.add('hidden');
+      });
+      document.getElementById('btn-close-admin').addEventListener('click', () => {
+        adminModal.classList.add('hidden');
+      });
+
+      document.getElementById('btn-admin-login').addEventListener('click', () => {
+        const entered = document.getElementById('admin-pin-input').value.trim();
+        if (entered === getPin()) {
+          loginView.classList.add('hidden');
+          dashView.classList.remove('hidden');
+          renderAdminDashboard();
+          showToast('እንኳን በደህና መጡ!', '🔓');
+        } else {
+          showToast('የገባው ፒን ትክክል አይደለም!', '⛔');
+        }
+      });
+
+      function renderAdminEntries(query = '') {
+        const entries = getEntries();
+        const q = query.trim().toLowerCase();
+        const filtered = q
+          ? entries.filter(e =>
+              e.name.toLowerCase().includes(q) ||
+              e.phone.toLowerCase().includes(q) ||
+              e.ticketNumber.toLowerCase().includes(q) ||
+              e.ref.toLowerCase().includes(q)
+            )
+          : entries;
+
+        const container = document.getElementById('adm-entries-list');
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="text-center text-xs text-slate-400 py-6 bg-slate-950/60 rounded-2xl border border-slate-800">ምንም ተሳታፊ አልተገኘም።</div>`;
+          return;
+        }
+        container.innerHTML = filtered.map(e => `
+          <div class="bg-slate-950 border border-slate-800 rounded-2xl p-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <div class="font-bold text-white truncate">${e.name} <span class="text-slate-400 font-normal">(${e.phone})</span></div>
+              <div class="text-[11px] text-slate-400 mt-0.5 font-mono">${e.ticketNumber} • Ref: ${e.ref} • ${e.method}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-extrabold text-gold-400">${e.count} ቲኬት</div>
+              <div class="text-[11px] text-emerald-400">${e.amount} ብር</div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function renderAdminDashboard() {
+        const entries = getEntries();
+        const totalTickets = entries.reduce((sum, e) => sum + (Number(e.count) || 0), 0);
+        const totalRevenue = entries.reduce((sum, e) => sum + (Number(e.amount) || 0), 0);
+        document.getElementById('adm-participants').textContent = entries.length;
+        document.getElementById('adm-tickets').textContent = totalTickets;
+        document.getElementById('adm-revenue').textContent = totalRevenue.toLocaleString('en-US') + ' ብር';
+
+        const pay = getPaymentSettings();
+        document.getElementById('set-telebirr-num').value = pay.telebirrNum;
+        document.getElementById('set-telebirr-name').value = pay.telebirrName;
+        document.getElementById('set-cbe-num').value = pay.cbeNum;
+        document.getElementById('set-cbe-name').value = pay.cbeName;
+
+        const sched = getSchedule();
+        document.getElementById('set-draw-day').value = String(sched.day);
+        document.getElementById('set-draw-time').value =
+          `${String(sched.hour).padStart(2, '0')}:${String(sched.minute).padStart(2, '0')}`;
+
+        renderAdminEntries(document.getElementById('adm-search').value);
+      }
+
+      document.getElementById('adm-search').addEventListener('input', (e) => {
+        renderAdminEntries(e.target.value);
+      });
+
+      // Draw 3 Winners
+      document.getElementById('btn-draw-winners').addEventListener('click', () => {
+        const entries = getEntries();
+        if (entries.length < 3) {
+          showToast('ዕጣ ለማውጣት ቢያንስ 3 ተሳታፊዎች ያስፈልጋሉ!', '⚠️');
+          return;
+        }
+        const pool = [...entries];
+        const winners = [];
+        for (let i = 0; i < 3; i++) {
+          const idx = Math.floor(Math.random() * pool.length);
+          winners.push(pool.splice(idx, 1)[0]);
+        }
+        saveWinners({ list: winners, drawnAt: new Date().toISOString() });
+        renderWinners();
+        showToast('3ቱ አሸናፊዎች በተሳካ ሁኔታ ተመርጠዋል!', '🎉');
+      });
+
+      // Export CSV
+      document.getElementById('btn-export-csv').addEventListener('click', () => {
+        const entries = getEntries();
+        if (entries.length === 0) {
+          showToast('የሚወርድ መረጃ የለም', 'ℹ️');
+          return;
+        }
+        const header = 'TicketNumber,Name,Phone,Method,Tickets,AmountETB,Ref,Date\n';
+        const rows = entries.map(e =>
+          `"${e.ticketNumber}","${e.name}","${e.phone}","${e.method}",${e.count},${e.amount},"${e.ref}","${e.createdAt}"`
+        ).join('\n');
+        const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `eta10_participants_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('የCSV ፋይሉ ወርዷል!', '📄');
+      });
+
+      // Reset Week
+      document.getElementById('btn-reset-week').addEventListener('click', () => {
+        openConfirm(
+          'ሳምንቱን ዳግም ማስጀመር',
+          'ሁሉም የተመዘገቡ ቲኬቶችና የሳምንቱ አሸናፊዎች ይሰረዛሉ። እርግጠኛ ነዎት?',
+          () => {
+            saveEntries([]);
+            saveWinners(null);
+            renderWinners();
+            renderAdminDashboard();
+            showToast('ሳምንቱ በተሳካ ሁኔታ ዳግም ተጀምሯል!', '🗑️');
+          }
+        );
+      });
+
+      // Save Schedule
+      document.getElementById('btn-save-schedule').addEventListener('click', () => {
+        const day = parseInt(document.getElementById('set-draw-day').value, 10);
+        const timeVal = document.getElementById('set-draw-time').value || '20:00';
+        const [hourStr, minStr] = timeVal.split(':');
+        const hour = parseInt(hourStr, 10);
+        const minute = parseInt(minStr, 10);
+        if (isNaN(day) || isNaN(hour) || isNaN(minute)) {
+          showToast('እባክዎ ትክክለኛ ቀን እና ሰዓት ይምረጡ!', '⚠️');
+          return;
+        }
+        saveSchedule({ day, hour, minute });
+        updateCountdown();
+        showToast('የዕጣ ቀን እና ሰዓት ተቀምጧል!', '⏰');
+      });
+
+      // Save Payment Settings
+      document.getElementById('btn-save-payment').addEventListener('click', () => {
+        const telebirrNum = document.getElementById('set-telebirr-num').value.trim();
+        const telebirrName = document.getElementById('set-telebirr-name').value.trim();
+        const cbeNum = document.getElementById('set-cbe-num').value.trim();
+        const cbeName = document.getElementById('set-cbe-name').value.trim();
+        if (!telebirrNum || !cbeNum) {
+          showToast('እባክዎ የቴሌብር እና የንግድ ባንክ ቁጥሮችን ያስገቡ!', '⚠️');
+          return;
+        }
+        savePaymentSettings({
+          telebirrNum,
+          telebirrName: telebirrName || DEFAULT_PAYMENT.telebirrName,
+          cbeNum,
+          cbeName: cbeName || DEFAULT_PAYMENT.cbeName
+        });
+        renderPaymentDetails();
+        showToast('የክፍያ አካውንቶች ተቀይረዋል!', '💳');
+      });
+
+      // Change PIN
+      document.getElementById('btn-change-pin').addEventListener('click', () => {
+        const cur = document.getElementById('pin-current').value.trim();
+        const nw = document.getElementById('pin-new').value.trim();
+        const conf = document.getElementById('pin-confirm').value.trim();
+        if (cur !== getPin()) {
+          showToast('የአሁኑ ፒን ትክክል አይደለም!', '⛔');
+          return;
+        }
+        if (nw.length < 4) {
+          showToast('አዲሱ ፒን ቢያንስ 4 አሃዝ መሆን አለበት', '⚠️');
+          return;
+        }
+        if (nw !== conf) {
+          showToast('አዲሱ ፒን እና ማረጋገጫው አልተመሳሰሉም', '⚠️');
+          return;
+        }
+        localStorage.setItem(PIN_KEY, nw);
+        document.getElementById('pin-current').value = '';
+        document.getElementById('pin-new').value = '';
+        document.getElementById('pin-confirm').value = '';
+        showToast('የአስተዳዳሪ ፒን በተሳካ ሁኔታ ተቀይሯል!', '🔑');
+      });
+    })();
+  </script>
+</body>
+</html>
